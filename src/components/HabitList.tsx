@@ -2,7 +2,11 @@ import { Button } from "./Button";
 import { eachDayOfInterval, startOfWeek, endOfWeek, format, isFuture, isSameDay, subDays } from "date-fns";
 import { useHabit, type Habit } from "../context/useHabit";
 
-export function HabitList() {
+type HabitListProps = {
+    visibleDates: Date[];
+};
+
+export function HabitList({ visibleDates }: HabitListProps) {
     const { habits } = useHabit();
 
     if (habits.length === 0) {
@@ -13,7 +17,7 @@ export function HabitList() {
 
     return <div className="flex flex-col gap-2">
         {habits.map(habit => (
-            <HabitItem key={habit.id} habit={habit} />
+            <HabitItem visibleDates={visibleDates} key={habit.id} habit={habit} />
         ))}
     </div>;
 }
@@ -21,14 +25,11 @@ export function HabitList() {
 // Define the props for the HabitItem component
 type HabitItemProps = {
     habit: Habit;
+    visibleDates: Date[];
 };
 
 // Define the HabitItem component that takes a habit prop and displays its name
-function HabitItem({ habit }: HabitItemProps) {
-    const visibleDates = eachDayOfInterval({
-        start: startOfWeek(new Date(), { weekStartsOn: 1 }), // Start of the week (Monday)
-        end: endOfWeek(new Date(), { weekStartsOn: 1 }) // End of the week (Sunday)
-    })
+function HabitItem({ habit, visibleDates }: HabitItemProps) {
     const { deleteHabit, toggleCompletion } = useHabit();
 
     const streak = getStreak(habit.completions);

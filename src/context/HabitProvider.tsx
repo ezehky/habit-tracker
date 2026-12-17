@@ -1,9 +1,10 @@
 import { isSameDay } from "date-fns";
 import { useState, type ReactNode } from "react";
 import { HabitContext, type Habit } from "./useHabit";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 export function HabitProvider ({ children }: { children: ReactNode }) {
-    const [habits, setHabits] = useState<Habit[]>([]);
+    const [habits, setHabits] = useLocalStorage<Habit[]>("Habits", []);
 
     function addHabit(name: string) {
         const newHabit: Habit = {
