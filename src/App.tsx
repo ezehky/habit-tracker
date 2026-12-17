@@ -15,11 +15,15 @@ export default function App() {
     setHabits((prevHabits) => [...prevHabits, newHabit]);
   }
 
+  function deleteHabit(id: string) {
+    setHabits((prevHabits) => prevHabits.filter((habit) => habit.id !== id));
+  }
+
   return <div className="max-w-2xl mx-auto p-4 flex flex-col gap-4">
     <Header />
     <main className="w-full max-w-3xl mx-auto py-4 flex flex-col gap-5">
       <HabitForm addHabit={addHabit} />
-      <HabitList habits={habits} />
+      <HabitList habits={habits} deleteHabit={deleteHabit} />
     </main>
   </div>;
 }

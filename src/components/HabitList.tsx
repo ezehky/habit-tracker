@@ -7,9 +7,10 @@ export type Habit = { id: string; name: string };
 // Define the props for the HabitList component
 type HabitListProps = {
     habits: Habit[];
+    deleteHabit: (id: string) => void;
 };
 
-export function HabitList({ habits }: HabitListProps) {
+export function HabitList({ habits, deleteHabit }: HabitListProps) {
     // const habits: { id: string; name: string }[] = [
     //     { id: '1', name: 'Cook Soup' },
     //     { id: '2', name: 'Read a Book' },
@@ -24,7 +25,7 @@ export function HabitList({ habits }: HabitListProps) {
 
     return <div className="flex flex-col gap-2">
         {habits.map(habit => (
-            <HabitItem key={habit.id} habit={habit} />
+            <HabitItem deleteHabit={deleteHabit} key={habit.id} habit={habit} />
         ))}
     </div>;
 }
@@ -32,10 +33,11 @@ export function HabitList({ habits }: HabitListProps) {
 // Define the props for the HabitItem component
 type HabitItemProps = {
     habit: Habit;
+    deleteHabit: (id: string) => void;
 };
 
 // Define the HabitItem component that takes a habit prop and displays its name
-function HabitItem({ habit }: HabitItemProps) {
+function HabitItem({ habit, deleteHabit }: HabitItemProps) {
     const visibleDates = eachDayOfInterval({
         start: startOfWeek(new Date(), { weekStartsOn: 1 }), // Start of the week (Monday)
         end: endOfWeek(new Date(), { weekStartsOn: 1 }) // End of the week (Sunday)
@@ -47,7 +49,7 @@ function HabitItem({ habit }: HabitItemProps) {
                 <span className="">{habit.name}</span>
                 <span className="text-sm text-zinc-400">🔥 3</span>
             </div>
-            <Button variant="danger" size="xs">Delete</Button>
+            <Button variant="danger" size="xs" onClick={() => deleteHabit(habit.id)}>Delete</Button>
         </div>
         <div className="flex gap-1.5">
             {visibleDates.map(date => (
